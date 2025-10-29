@@ -1,0 +1,45 @@
+<!-- Barra superior estilo figura -->
+<div class="header-bar mb-3"></div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-lg-7">
+      <div class="d-flex align-items-center mb-2">
+        <img src="https://img.icons8.com/color/48/retro-tv.png" alt="tv" style="height:22px;margin-right:6px;">
+        <strong>TV Series</strong>
+      </div>
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Channel</th>
+            <th>Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of series">
+            <th scope="row">{{ s.id }}</th>
+            <td><a [href]="s.webpage" target="_blank" rel="noopener">{{ s.name }}</a></td>
+            <td>{{ s.channel }}</td>
+            <td>{{ s.seasons }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="text-muted mt-2">Seasons average: {{ seasonsAverage }}</p>
+    </div>
+
+    <!-- Columna derecha tipo placeholder, solo para verse como la figura -->
+    <div class="col-lg-5 d-none d-lg-block">
+      <div class="card">
+        <img class="card-img-top" src="https://i.imgur.com/TDCEV1S.jpg" alt="poster" style="object-fit:cover; max-height:220px;">
+        <div class="card-body">
+          <h5 class="card-title mb-1">Pick a series</h5>
+          <p class="card-text mb-0">Click a row to open its webpage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
